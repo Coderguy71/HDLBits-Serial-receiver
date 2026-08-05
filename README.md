@@ -1,8 +1,9 @@
 # HDLBits-Serial-receiver Answer
 This Verilog code is the answer to Fsm serial on hdlbits.
 
-This code was extremely annoying to debug with the specific amount of bits recieved AND the clock cycle SINGLE pulse that done is being checked on. 
+This code was **extremely** annoying to debug with the specific amount of bits recieved AND the clock cycle **SINGLE** pulse that done is being checked on. 
 
+This code is to help anyone else struggling with this question!
 
 
 **QUESTION**: In many (older) serial communications protocols, each data byte is sent along with a start bit and a stop bit, to help the receiver delimit bytes from the stream of bits. One common scheme is to use one start bit (0), 8 data bits, and 1 stop bit (1). The line is also at logic 1 when nothing is being transmitted (idle).
