@@ -1,7 +1,7 @@
 # HDLBits-Serial-receiver Answer
 This Verilog code is the answer to Fsm serial on hdlbits.
 
-This code was **extremely** annoying to debug with the specific amount of bits recieved AND the clock cycle **SINGLE** pulse that done is being checked on. 
+This code was **extremely** annoying to debug with the specific amount of bits recieved AND the **SINGLE** clock cycle pulse that output done is being checked on. 
 
 This code is to help anyone else struggling with this question!
 
