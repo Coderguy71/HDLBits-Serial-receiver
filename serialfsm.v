@@ -2,12 +2,15 @@ module top_module(
     input clk,
     input in,
     input reset,    // Synchronous reset
+    output [7:0] out_byte,
     output done
-); 
+); //
+
     
     parameter Idle=1, Append=2, AppendOver=3, Done = 4, Error=5;
     reg[2:0] state, nextState;
     reg[3:0] bitCounter;
+    reg[7:0] in_byte;
     
     always @(posedge clk) begin
         if(reset)
@@ -21,9 +24,12 @@ module top_module(
 			bitCounter <= 0;
         else if(state != Append)
             bitCounter <= 0;
-        else
+        else begin
             bitCounter <= bitCounter + 1;
+            in_byte <= {in, in_byte[7:1]};
+        end
     end
+
           
             
             
@@ -42,13 +48,15 @@ module top_module(
                     nextState = AppendOver;
                 else
                     nextState = Append;
+                
             end
             
             AppendOver: begin
                 if(in) 
                     nextState = Done;
-                else
+                else begin
                     nextState = Error;
+                end
             end
             	
             Done: begin
@@ -70,7 +78,7 @@ module top_module(
     end
 
     assign done = (state == Done);
-                    
+    assign out_byte = in_byte;               
     
     
 endmodule
