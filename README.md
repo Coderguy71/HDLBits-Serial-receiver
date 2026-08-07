@@ -4,7 +4,7 @@
 
 This Verilog code is the answer to **FSM Serial** and **FSM SerialData** on HDLBits.
 
-This code was **extremely** annoying to debug because of the specific amount of bits received AND the **SINGLE clock cycle pulse** that the output `done` is being checked on. Also **LSB** is first! 
+This code was **extremely** annoying to debug because of the specific amount of bits received AND the **SINGLE clock cycle pulse** that the output `done` is being checked on.
 
 This code is to help anyone else struggling with this question!
 
